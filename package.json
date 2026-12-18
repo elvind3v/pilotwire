@@ -1,0 +1,14 @@
+{
+  "name": "pilotwire",
+  "version": "0.0.0",
+  "description": "Privacy-first bridge between Telegram and local AI coding agents.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "echo \"no tests yet (Phase 0)\""
+  }
+}
