@@ -13,6 +13,8 @@ This file is the project's memory. Update it at the end of every work session.
 - [x] Roadmap approved (TypeScript, Node 22)
 - [x] Compatibility table written
 - [x] Repo skeleton created
+- [x] Go/No-go #1: GO (2026-12-18). Chat opens automatically, no Start tap needed.
+- [ ] Not verified: silent delivery on device, 24h update retention, bot count limit
 
 ## Next
 
@@ -23,7 +25,7 @@ This file is the project's memory. Update it at the end of every work session.
 
 ## Open risks
 
-- New managed-bot chat may need one "Start" tap
+
 - Bot count limit unknown
 - Claude `defer` decision undocumented
 - Hook/MCP wait timeout unknown
