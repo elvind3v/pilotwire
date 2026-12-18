@@ -16,9 +16,10 @@ This file is the project's memory. Update it at the end of every work session.
 
 ## Next
 
-- [ ] Owner: verify the name "Pilotwire" (GitHub, npm, PyPI, domain). Fallback: Kitelink
-- [ ] Owner: push the repo to GitHub
+- [x] Owner: GitHub name "pilotwire" is available (npm/PyPI/domain: check before release)
+- [x] Owner: push the repo to GitHub
 - [ ] Phase 1: Spike (Fake agent + real Telegram), then **Go/No-go #1**
+  - [ ] Create the manager bot in BotFather and enable Bot Management Mode
 
 ## Open risks
 
