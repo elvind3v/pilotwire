@@ -6,9 +6,9 @@
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=22"
+    "node": ">=22.18"
   },
   "scripts": {
-    "test": "echo \"no tests yet (Phase 0)\""
+    "test": "node --test \"test/**/*.test.ts\""
   }
 }
