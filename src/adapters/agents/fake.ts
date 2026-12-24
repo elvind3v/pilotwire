@@ -2,12 +2,15 @@ import type { AgentAdapter, AgentRun } from "../../core/agent.ts";
 import type {
   AgentEvent,
   ApprovalDecision,
+  Operation,
   PreflightResult,
   RunRequest,
 } from "../../core/types.ts";
 
 // A fake agent for tests. Behaviour is chosen by keywords in the prompt:
-//   [approve]  asks for approval to delete a file, then continues or skips
+//   [approve]   asks for approval to delete a file, then continues or skips
+//   [critical]  asks to deploy to production (needs a second factor)
+//   [forbidden] asks to read .env (policy denies it)
 //   [fail]     fails right after starting
 //   [slow]     runs until it is cancelled
 //   (default)  progress, summary, completed
@@ -89,22 +92,30 @@ export class FakeAgent implements AgentAdapter {
         return; // cancel() already pushed the terminal event
       }
 
-      if (request.prompt.includes("[approve]")) {
+      const operation: Operation | undefined = request.prompt.includes("[approve]")
+        ? { kind: "delete", target: "build/tmp" }
+        : request.prompt.includes("[critical]")
+          ? { kind: "deploy", target: "production" }
+          : request.prompt.includes("[forbidden]")
+            ? { kind: "read", target: ".env" }
+            : undefined;
+
+      if (operation) {
         const approvalId = `ap-${runNo}-${++approvalNo}`;
         const decisionPromise = new Promise<ApprovalDecision | "cancelled">((resolve) => {
           pending.set(approvalId, resolve);
         });
-        queue.push({
-          type: "approval-request",
-          approvalId,
-          operation: { kind: "delete", target: "build/tmp" },
-        });
+        queue.push({ type: "approval-request", approvalId, operation });
         // Waits as long as it takes. Never decides on its own (decision 8).
         const decision = await decisionPromise;
         if (decision === "cancelled") return;
+        const isDelete = operation.kind === "delete";
         queue.push({
           type: "progress",
-          text: decision === "approve" ? "Deleted build/tmp" : "Skipped the deletion",
+          text:
+            decision === "approve"
+              ? isDelete ? "Deleted build/tmp" : `Done: ${operation.kind}`
+              : isDelete ? "Skipped the deletion" : `Skipped: ${operation.kind}`,
         });
       }
 
